@@ -1,0 +1,16 @@
+# Feishu (Lark) channel.
+#
+# Inserts one Host plugin. Everything else the channel needs — the web server for
+# the settings page, the session controller that owns conversations, the tool
+# registry, and the system-prompt registry — is read from the running composition
+# through the plugin's `inject` list.
+#
+# The row id matches the package name, which is also the Client module id.
+
+- insert:
+    - id: dsh-feishu-plugin
+      name: 'dsh-feishu-plugin'
+      config:
+        autoStart: true
+        # Optional: pin scopes for the CLI's `event consume` call.
+        # cliProfile: ''

@@ -1,0 +1,51 @@
+{
+  "name": "dsh-feishu-plugin",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Feishu (Lark) channel for DeepSeek Harness: chat with the DSH agent on your PC from a Feishu private message.",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "feishu",
+    "lark",
+    "channel",
+    "plugin",
+    "remote-control"
+  ],
+  "main": "lib/host.js",
+  "scripts": {
+    "test": "node test/smoke.mjs && node test/client.mjs"
+  },
+  "exports": {
+    ".": "./lib/host.js",
+    "./client": "./client.js",
+    "./settings": "./lib/settings-store.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/phoenixyun/dsh-feishu-plugin.git"
+  },
+  "homepage": "https://github.com/phoenixyun/dsh-feishu-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/phoenixyun/dsh-feishu-plugin/issues"
+  },
+  "author": "phoenixyun",
+  "license": "MIT"
+}
